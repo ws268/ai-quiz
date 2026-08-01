@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.ClassStudentMapper">
+
+    <resultMap id="BaseResultMap" type="com.aiquiz.entity.ClassStudent">
+        <id column="id" property="id"/>
+        <result column="class_id" property="classId"/>
+        <result column="student_id" property="studentId"/>
+        <result column="join_time" property="joinTime"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO class_student (class_id, student_id) VALUES (#{classId}, #{studentId})
+    </insert>
+
+    <select id="findByClassId" resultMap="BaseResultMap">
+        SELECT * FROM class_student WHERE class_id = #{classId} ORDER BY join_time ASC
+    </select>
+
+    <select id="findByStudentId" resultMap="BaseResultMap">
+        SELECT * FROM class_student WHERE student_id = #{studentId} ORDER BY join_time DESC
+    </select>
+
+    <select id="countByClassId" resultType="int">
+        SELECT COUNT(*) FROM class_student WHERE class_id = #{classId}
+    </select>
+
+    <delete id="deleteByClassAndStudent">
+        DELETE FROM class_student WHERE class_id = #{classId} AND student_id = #{studentId}
+    </delete>
+
+    <delete id="deleteByClassId">
+        DELETE FROM class_student WHERE class_id = #{classId}
+    </delete>
+
+</mapper>

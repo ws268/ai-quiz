@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.ExamRecordMapper">
+
+    <select id="findById" resultType="ExamRecord">
+        SELECT * FROM exam_record WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO exam_record (exam_id, user_id, score, start_time, end_time, status)
+        VALUES (#{examId}, #{userId}, #{score}, #{startTime}, #{endTime}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE exam_record
+        <set>
+            <if test="score != null">score = #{score},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="findByUserId" resultType="ExamRecord">
+        SELECT * FROM exam_record
+        WHERE user_id = #{userId}
+        ORDER BY start_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByUserId" resultType="long">
+        SELECT COUNT(*) FROM exam_record WHERE user_id = #{userId}
+    </select>
+
+    <select id="findByExamId" resultType="ExamRecord">
+        SELECT * FROM exam_record WHERE exam_id = #{examId} ORDER BY score DESC
+    </select>
+
+    <select id="countByExamId" resultType="long">
+        SELECT COUNT(*) FROM exam_record WHERE exam_id = #{examId}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM exam_record
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM exam_record WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByExamId">
+        DELETE FROM exam_record WHERE exam_id = #{examId}
+    </delete>
+</mapper>

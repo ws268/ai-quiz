@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.HomeworkRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.aiquiz.entity.HomeworkRecord">
+        <id column="id" property="id"/>
+        <result column="homework_id" property="homeworkId"/>
+        <result column="student_id" property="studentId"/>
+        <result column="score" property="score"/>
+        <result column="start_time" property="startTime"/>
+        <result column="submit_time" property="submitTime"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO homework_record (homework_id, student_id, status)
+        VALUES (#{homeworkId}, #{studentId}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE homework_record
+        <set>
+            <if test="score != null">score = #{score},</if>
+            <if test="submitTime != null">submit_time = #{submitTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT * FROM homework_record WHERE id = #{id}
+    </select>
+
+    <select id="findByHomeworkAndStudent" resultMap="BaseResultMap">
+        SELECT * FROM homework_record WHERE homework_id = #{homeworkId} AND student_id = #{studentId}
+    </select>
+
+    <select id="findByHomeworkId" resultMap="BaseResultMap">
+        SELECT * FROM homework_record WHERE homework_id = #{homeworkId} ORDER BY submit_time DESC
+    </select>
+
+    <select id="findByStudentId" resultMap="BaseResultMap">
+        SELECT * FROM homework_record WHERE student_id = #{studentId}
+        ORDER BY start_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByStudentId" resultType="int">
+        SELECT COUNT(*) FROM homework_record WHERE student_id = #{studentId}
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM homework_record WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByHomeworkId">
+        DELETE FROM homework_record WHERE homework_id = #{homeworkId}
+    </delete>
+
+</mapper>

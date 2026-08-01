@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.QuestionMapper">
+
+    <select id="findById" resultType="Question">
+        SELECT * FROM question WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO question (type, subject, difficulty, content, options_json, answer, analysis, created_by)
+        VALUES (#{type}, #{subject}, #{difficulty}, #{content}, #{optionsJson}, #{answer}, #{analysis}, #{createdBy})
+    </insert>
+
+    <update id="update">
+        UPDATE question
+        <set>
+            <if test="type != null">type = #{type},</if>
+            <if test="subject != null">subject = #{subject},</if>
+            <if test="difficulty != null">difficulty = #{difficulty},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="optionsJson != null">options_json = #{optionsJson},</if>
+            <if test="answer != null">answer = #{answer},</if>
+            <if test="analysis != null">analysis = #{analysis},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM question WHERE id = #{id}
+    </delete>
+
+    <select id="findByPage" resultType="Question">
+        SELECT * FROM question
+        <where>
+            <if test="type != null and type != ''">AND type = #{type}</if>
+            <if test="subject != null and subject != ''">AND subject = #{subject}</if>
+            <if test="difficulty != null">AND difficulty = #{difficulty}</if>
+            <if test="keyword != null and keyword != ''">
+                AND content LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByCondition" resultType="long">
+        SELECT COUNT(*) FROM question
+        <where>
+            <if test="type != null and type != ''">AND type = #{type}</if>
+            <if test="subject != null and subject != ''">AND subject = #{subject}</if>
+            <if test="difficulty != null">AND difficulty = #{difficulty}</if>
+            <if test="keyword != null and keyword != ''">
+                AND content LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM question
+    </select>
+
+    <select id="findRandomByCondition" resultType="Question">
+        SELECT * FROM question
+        <where>
+            <if test="subject != null and subject != ''">AND subject = #{subject}</if>
+            <if test="type != null and type != ''">AND type = #{type}</if>
+            <if test="difficulty != null">AND difficulty = #{difficulty}</if>
+        </where>
+        ORDER BY RAND()
+        LIMIT #{limit}
+    </select>
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.ExamAssignmentMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO exam_assignment (exam_id, class_id, deadline, assigned_by)
+        VALUES (#{examId}, #{classId}, #{deadline}, #{assignedBy})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM exam_assignment WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByExamAndClass">
+        DELETE FROM exam_assignment WHERE exam_id = #{examId} AND class_id = #{classId}
+    </delete>
+
+    <select id="findByExamId" resultType="com.aiquiz.entity.ExamAssignment">
+        SELECT * FROM exam_assignment WHERE exam_id = #{examId}
+    </select>
+
+    <select id="findByClassId" resultType="com.aiquiz.entity.ExamAssignment">
+        SELECT * FROM exam_assignment WHERE class_id = #{classId}
+    </select>
+
+    <select id="countByExamId" resultType="int">
+        SELECT COUNT(*) FROM exam_assignment WHERE exam_id = #{examId}
+    </select>
+
+    <delete id="deleteByExamId">
+        DELETE FROM exam_assignment WHERE exam_id = #{examId}
+    </delete>
+
+    <delete id="deleteByClassId">
+        DELETE FROM exam_assignment WHERE class_id = #{classId}
+    </delete>
+</mapper>

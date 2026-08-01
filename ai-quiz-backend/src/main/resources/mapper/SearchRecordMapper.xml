@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aiquiz.mapper.SearchRecordMapper">
+
+    <insert id="insert" parameterType="com.aiquiz.entity.SearchRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO search_record (user_id, input_text, image_base64, result_json, question_count, create_time)
+        VALUES (#{userId}, #{inputText}, #{imageBase64}, #{resultJson}, #{questionCount}, NOW())
+    </insert>
+
+    <select id="findByUserId" resultType="com.aiquiz.entity.SearchRecord">
+        SELECT id, user_id, input_text, question_count, create_time
+        FROM search_record
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByUserId" resultType="int">
+        SELECT COUNT(*) FROM search_record WHERE user_id = #{userId}
+    </select>
+
+    <select id="findById" resultType="com.aiquiz.entity.SearchRecord">
+        SELECT * FROM search_record WHERE id = #{id}
+    </select>
+
+</mapper>
